@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins', sans-serif; min-height:100vh; background:url('feedback.jpg') no-repeat center/cover; background-attachment:fixed; padding-top:70px; }
+nav { width:100%; position:fixed; top:0; left:0; background:#222; padding:15px 35px; display:flex; justify-content:space-between; align-items:center; z-index:9999; }
+nav .logo a { color:#00FFC0; font-weight:700; font-size:24px; text-decoration:none; }
+nav ul { list-style:none; display:flex; gap:22px; }
+nav ul li a { color:#fff; text-decoration:none; font-weight:700; font-size:19px; transition:color 0.3s; }
+nav ul li a:hover { color:#00FFC0; }
+.hero-section { text-align:center; padding:60px 20px 30px; }
+.hero-section h1 { font-size:36px; font-weight:700; color:#fff; text-shadow:2px 2px 6px rgba(0,0,0,0.5); }
+.box-wrapper { display:flex; justify-content:center; padding:20px; }
+.box { width:90%; max-width:450px; background: rgba(90,46,152,0.9); padding:30px; border-radius:18px; color:#fff; box-shadow:0 0 15px rgba(0,0,0,0.4); text-align:center; }
+.box h2 { font-size:26px; font-weight:700; margin-bottom:20px; }
+input[type="text"], textarea { width:100%; padding:12px; border-radius:10px; border:none; margin-bottom:15px; outline:none; font-size:15px; }
+textarea { height:120px; resize:none; }
+button { width:100%; padding:12px; background:#9A66FF; border:none; border-radius:10px; color:white; font-weight:700; font-size:16px; cursor:pointer; transition:background 0.3s; }
+button:hover { background:#B487FF; }
+.popup { position: fixed; top:50%; left:50%; transform:translate(-50%, -50%) scale(0); background:#fff; color:#4b0082; padding:25px 35px; border-radius:15px; font-size:20px; font-weight:700; box-shadow:0 0 20px rgba(0,0,0,0.3); text-align:center; transition:0.3s ease; z-index:10000; }
+.popup.show { transform:translate(-50%, -50%) scale(1); }
+body.blur-bg { filter: blur(4px); }
+@media(max-width:768px){ nav { padding:12px 20px; } nav ul { gap:12px; } .hero-section h1 { font-size:28px; } .box { padding:20px; } }
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><a href="home.html">Quran & Naat</a></div>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="quran.html">Quran</a></li>
+        <li><a href="naat.html">Naat</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<div id="content">
+    <div class="hero-section"><h1>Feedback</h1></div>
+    <div class="box-wrapper">
+        <div class="box">
+            <h2>Give Your Feedback</h2>
+            <input type="text" id="name" placeholder="Your Name...">
+            <textarea id="message" placeholder="Write your feedback..."></textarea>
+            <button onclick="submitFeedback()">Submit</button>
+        </div>
+    </div>
+</div>
+
+<div id="popup" class="popup"></div>
+
+<script>
+async function submitFeedback() {
+    const name = document.getElementById('name').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const popup = document.getElementById('popup');
+    const content = document.getElementById('content');
+
+    if(!name || !message) {
+        alert("Please fill in both fields!");
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, message })
+        });
+        const data = await response.json();
+
+        if(response.ok) {
+            popup.innerText = "🌟 Thank You! Feedback Submitted 🌟";
+            popup.classList.add("show");
+            content.classList.add("blur-bg");
+            setTimeout(() => {
+                popup.classList.remove("show");
+                content.classList.remove("blur-bg");
+                document.getElementById('name').value = "";
+                document.getElementById('message').value = "";
+            }, 2500);
+        } else {
+            alert("Something went wrong! " + (data.error || ""));
+        }
+
+    } catch(err) {
+        alert("Server error! Feedback not submitted.");
+        console.error(err);
+    }
+}
+</script>
+
+</body>
+</html>

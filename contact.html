@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact & About Us - Quran & Naat</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family:'Poppins', sans-serif;
+    color:#fff;
+    background: url('contact.jpg') no-repeat center center/cover;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.overlay { 
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.5); z-index:1; 
+}
+
+nav {
+    width:100%; position:fixed; top:0; left:0; z-index:3;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 50px; background:rgba(0,0,0,0.7);
+}
+nav .logo { font-family:'Poppins', sans-serif; font-size:28px; font-weight:700; color:#6C63FF; cursor:pointer; }
+nav .menu a { color:white; text-decoration:none; margin-left:30px; font-weight:bold; font-size:18px; transition:0.3s; }
+nav .menu a:hover { color:#6C63FF; }
+
+.container {
+    position:relative;
+    z-index:2;
+    width:450px;
+    background: rgba(20,20,40,0.85);
+    padding:40px 30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    text-align:left;
+}
+
+.container h2 { font-weight:700; font-size:28px; margin-bottom:20px; color:#fff; text-align:center; }
+.container p { font-size:16px; margin:10px 0; line-height:1.5; }
+
+.section-title {
+    font-weight:600;
+    font-size:20px;
+    margin-top:25px;
+    margin-bottom:10px;
+    color:#00B0FF;
+}
+
+.back-btn {
+    background:#6C63FF; color:white; padding:12px 20px; border:none; border-radius:12px;
+    cursor:pointer; font-weight:bold; margin-top:20px; display:block; width:100%;
+}
+.back-btn:hover { background:#00B0FF; }
+
+@media(max-width:500px){ 
+  .container{width:90%; padding:30px;} 
+  nav .menu a{margin-left:15px; font-size:16px;} 
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- Updated Navbar -->
+<nav>
+    <div class="logo" onclick="window.location.href='home.html'">Quran & Naat</div>
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="quran.html">Quran</a>
+        <a href="naat.html">Naat</a>
+        <a href="feedback.html">Feedback</a> <!-- Added Feedback -->
+        <a href="login.html">Login</a>        <!-- Added Login -->
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Contact Us</h2>
+    <p><strong>Email:</strong> aimenhussain047@gmail.com</p>
+    <p><strong>Phone:</strong> +92 3259305894</p>
+    <p><strong>Address:</strong> 123 Islamic Center, Rawalpindi, Pakistan</p>
+    <p><strong>Website:</strong> www.quranandnaat.com</p>
+
+    <div class="section-title">About Us</div>
+    <p>Assalam o Alaikum! My name is Aimen Hussain. This website "Quran & Naat Learning" is created to help people access beautiful Qur'an recitations and soulful Naats easily online. You can listen, download, and learn at your convenience. For support or collaboration, feel free to contact via email or phone.</p>
+
+    <button class="back-btn" onclick="window.location.href='home.html'">← Back</button>
+</div>
+
+</body>
+</html>

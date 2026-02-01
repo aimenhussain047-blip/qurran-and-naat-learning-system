@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login/Register - Quran & Naat</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:'Poppins', sans-serif;
+    background: url('background.jpg') no-repeat center center/cover;
+    min-height:100vh; display:flex; justify-content:center; align-items:center; color:#fff;
+}
+.overlay { position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.2); z-index:1; }
+nav { width:100%; position:fixed; top:0; left:0; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:15px 50px; background:rgba(0,0,0,0.5); }
+nav .logo { font-family:'Poppins', sans-serif; font-size:24px; font-weight:700; color:#1abc9c; cursor:pointer; }
+nav .menu a { color:white; text-decoration:none; margin-left:30px; font-weight:bold; font-size:18px; transition:0.3s; }
+nav .menu a:hover { color:#1abc9c; }
+.container { position:relative; z-index:2; width:380px; background: rgba(255,255,255,0.9); padding:40px 30px; border-radius:20px; box-shadow:0 15px 50px rgba(0,0,0,0.2); text-align:center; transition:0.3s; color: #333; }
+.container h2 { font-weight:700; font-size:28px; margin-bottom:25px; color:#2c3e50; }
+.container input { width:100%; padding:12px 15px; margin:10px 0; border-radius:10px; border:1px solid #ccc; font-size:16px; background:#f9f9f9; color:#333; }
+.container input::placeholder { color:#888; }
+.container button { width:100%; padding:12px; margin-top:15px; border:none; border-radius:15px; font-weight:600; font-size:16px; cursor:pointer; background:#2c3e50; color:#fff; transition:0.3s; }
+.container button:hover { background:#34495e; }
+.toggle-btn { margin-top:12px; background:transparent; border:none; color:#2c3e50; cursor:pointer; text-decoration:underline; font-weight:500; }
+.toggle-btn:hover { color:#34495e; }
+.error-msg { color: #ff6b6b; font-size:14px; margin-top:8px; }
+.success-msg { color: #28a745; font-size:14px; margin-top:8px; }
+@media(max-width:800px){ .container { width:85%; padding:30px; } nav{padding:15px 20px;} nav .menu a{margin-left:15px; font-size:16px;} }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<nav>
+    <div class="logo" onclick="window.location.href='home.html'">Quran & Naat</div>
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="quran.html">Quran</a>
+        <a href="naat.html">Naat</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+    </div>
+</nav>
+
+<div class="container" id="auth-container">
+    <h2 id="form-title">Login</h2>
+
+    <!-- Login Form -->
+    <div id="login-form">
+        <input type="text" id="login-username" placeholder="Username" required>
+        <input type="password" id="login-password" placeholder="Password" required>
+        <button onclick="login()">Login</button>
+        <div class="error-msg" id="login-error"></div>
+        <button class="toggle-btn" onclick="showRegister()">Don't have an account? Register</button>
+    </div>
+
+    <!-- Register Form -->
+    <div id="register-form" style="display:none;">
+        <input type="text" id="register-username" placeholder="Username" required>
+        <input type="password" id="register-password" placeholder="Password" required>
+        <input type="password" id="register-confirm" placeholder="Confirm Password" required>
+        <button onclick="register()">Register</button>
+        <div class="error-msg" id="register-error"></div>
+        <div class="success-msg" id="register-success"></div>
+        <button class="toggle-btn" onclick="showLogin()">Already have an account? Login</button>
+    </div>
+</div>
+
+<script>
+// Show/hide forms
+function showRegister() {
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('register-form').style.display = 'block';
+    document.getElementById('form-title').innerText = 'Register';
+    clearMessages();
+}
+function showLogin() {
+    document.getElementById('register-form').style.display = 'none';
+    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('form-title').innerText = 'Login';
+    clearMessages();
+}
+function clearMessages() {
+    document.getElementById('login-error').innerText = '';
+    document.getElementById('register-error').innerText = '';
+    document.getElementById('register-success').innerText = '';
+}
+
+// Register
+async function register() {
+    const username = document.getElementById('register-username').value.trim();
+    const password = document.getElementById('register-password').value;
+    const confirm = document.getElementById('register-confirm').value;
+    const errorDiv = document.getElementById('register-error');
+    const successDiv = document.getElementById('register-success');
+
+    errorDiv.innerText = '';
+    successDiv.innerText = '';
+
+    if(!username || !password || !confirm){
+        errorDiv.innerText = 'All fields are required';
+        return;
+    }
+    if(password !== confirm){
+        errorDiv.innerText = 'Passwords do not match';
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/register', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({username, password})
+        });
+        const data = await response.json();
+
+        if(response.ok){
+            successDiv.innerText = data.message;
+            setTimeout(showLogin, 1500);
+        } else {
+            errorDiv.innerText = data.error;
+        }
+    } catch(err){
+        console.error(err);
+        errorDiv.innerText = 'Server error!';
+    }
+}
+
+// Login
+async function login() {
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    const errorDiv = document.getElementById('login-error');
+
+    errorDiv.innerText = '';
+
+    if(!username || !password){
+        errorDiv.innerText = 'All fields are required';
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/login', {
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({username, password})
+        });
+        const data = await response.json();
+
+        if(response.ok){
+            alert(data.message);
+            window.location.href = 'home.html';
+        } else {
+            errorDiv.innerText = data.error;
+        }
+    } catch(err){
+        console.error(err);
+        errorDiv.innerText = 'Server error!';
+    }
+}
+</script>
+
+</body>
+</html>

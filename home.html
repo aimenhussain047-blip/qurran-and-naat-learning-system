@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran & Naat Learning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family:'Poppins', sans-serif;
+    color:white;
+    background:url('home.jpg') no-repeat center center/cover;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:center;
+    position:relative;
+}
+
+.overlay {
+    position:absolute; top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    z-index:1;
+}
+
+nav {
+    width:100%; 
+    position:fixed; 
+    top:0; left:0; 
+    z-index:9999;
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center;
+    padding:15px 35px; 
+    background:#222;
+}
+
+nav .logo {
+    font-family:'Poppins', sans-serif; 
+    font-size:24px; 
+    font-weight:700; 
+    color:#00FFC0; 
+    cursor:pointer;
+}
+
+nav .menu a {
+    color:white; 
+    text-decoration:none; 
+    margin-left:22px; 
+    font-weight:700; 
+    font-size:18px;
+    transition: color 0.3s;
+}
+
+nav .menu a:hover { color:#00FFC0; }
+
+.content {
+    z-index:2; 
+    text-align:center; 
+    max-width:900px; 
+    padding:150px 20px 50px 20px;
+}
+
+h1 { font-size:60px; margin-bottom:20px; }
+p { font-size:22px; line-height:1.6; margin-bottom:50px; }
+
+.options {
+    display:flex; justify-content:center; gap:50px; flex-wrap:wrap;
+}
+
+.option-card {
+    width:380px; padding:50px 40px; border-radius:20px;
+    text-align:center; cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-weight:bold; text-decoration:none; color:white;
+    background: linear-gradient(135deg, #00c896, #008060);
+    box-shadow:0px 8px 20px rgba(0,0,0,0.4);
+}
+
+.option-card:hover {
+    transform: scale(1.08); box-shadow:0px 12px 25px rgba(0,0,0,0.5);
+}
+
+.option-card h2 { font-size:32px; margin-bottom:15px; }
+.option-card p { font-size:18px; line-height:1.5; }
+
+@media(max-width:800px){
+    h1{font-size:45px;} 
+    p{font-size:18px;} 
+    .option-card{width:80%; padding:40px;} 
+    nav{padding:15px 20px;} 
+    nav .menu a{margin-left:15px; font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo" onclick="window.location.href='home.html'">Quran & Naat</div>
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="quran.html">Quran</a>
+        <a href="naat.html">Naat</a>
+        <a href="feedback.html">Feedback</a> <!-- Added Feedback -->
+        <a href="login.html">Login</a>        <!-- Added Login -->
+        <a href="contact.html">Contact</a>
+    </div>
+</nav>
+
+<div class="content">
+    <h1>Welcome to Quran & Naat Learning</h1>
+    <p>Discover beautiful <b>Qur'an recitations</b> and <b>soul-touching Naats</b>.</p>
+
+    <div class="options">
+        <a href="quran.html" class="option-card">
+            <h2>Learn Quran</h2>
+            <p>Read Surahs, listen to recitations, and improve your pronunciation.</p>
+        </a>
+
+        <a href="naat.html" class="option-card">
+            <h2>Learn Naat</h2>
+            <p>Listen to soulful Naats and enhance your spiritual experience.</p>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
